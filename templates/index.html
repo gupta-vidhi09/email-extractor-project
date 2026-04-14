@@ -1,0 +1,93 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Email Search App</title>
+    <style>
+        body {
+            font-family: Arial;
+            text-align: center;
+            margin: 40px;
+        }
+
+        input {
+            padding: 10px;
+            margin: 10px;
+            width: 250px;
+        }
+
+        button {
+            padding: 10px 15px;
+            cursor: pointer;
+        }
+
+        table {
+            margin: 20px auto;
+            border-collapse: collapse;
+            width: 80%;
+        }
+
+        th, td {
+            border: 1px solid #ccc;
+            padding: 10px;
+        }
+
+        th {
+            background-color: #f2f2f2;
+        }
+
+        .success {
+            color: green;
+        }
+
+        .error {
+            color: red;
+        }
+    </style>
+</head>
+
+<body>
+
+<h2>📧 Email Search & Extractor</h2>
+
+<form method="POST">
+    <input type="email" name="email" placeholder="Enter your email" required><br>
+
+    <input type="password" name="password" placeholder="Enter app password" required><br>
+
+    <input type="text" name="keyword" placeholder="Enter keyword (e.g. internship, amazon)" required><br>
+
+    <button type="submit">Search Emails</button>
+</form>
+
+{% if results %}
+    {% if results[0] is string %}
+        <p class="error">{{ results[0] }}</p>
+    {% else %}
+        <h3 class="success">✅ {{ results|length }} Results Found</h3>
+
+        <table>
+            <tr>
+                <th>Email</th>
+                <th>Date</th>
+            </tr>
+
+            {% for email, date in results %}
+            <tr>
+                <td>{{ email }}</td>
+                <td>{{ date }}</td>
+            </tr>
+            {% endfor %}
+        </table>
+
+        {% if sheet_link %}
+            <p class="success">
+                📊 Uploaded to Google Sheets:
+                <br>
+                <a href="{{ sheet_link }}" target="_blank">Open Sheet</a>
+            </p>
+        {% endif %}
+    {% endif %}
+{% endif %}
+
+</body>
+</html>

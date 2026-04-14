@@ -1,0 +1,4 @@
+credentials.json
+.venv/
+venv/
+__pycache__/
